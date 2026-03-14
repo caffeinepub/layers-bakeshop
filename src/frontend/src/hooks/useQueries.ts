@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import type { MenuCategory, MenuItem, ShopInfo } from "../backend.d";
+import type { MenuCategory, ShopInfo, ShoppingItem } from "../backend.d";
 import { useActor } from "./useActor";
 
 export function useShopInfo() {
@@ -28,13 +28,43 @@ export function useMenuCategories() {
 
 export function usePopularItems() {
   const { actor, isFetching } = useActor();
-  return useQuery<MenuItem[]>({
+  return useQuery({
     queryKey: ["popularItems"],
     queryFn: async () => {
       if (!actor) return [];
       return actor.getPopularItems();
     },
     enabled: !!actor && !isFetching,
+  });
+}
+
+export function useIsStripeConfigured() {
+  const { actor, isFetching } = useActor();
+  return useQuery<boolean>({
+    queryKey: ["isStripeConfigured"],
+    queryFn: async () => {
+      if (!actor) return false;
+      return actor.isStripeConfigured();
+    },
+    enabled: !!actor && !isFetching,
+  });
+}
+
+export function useCreateCheckoutSession() {
+  const { actor } = useActor();
+  return useMutation({
+    mutationFn: async ({
+      items,
+      successUrl,
+      cancelUrl,
+    }: {
+      items: ShoppingItem[];
+      successUrl: string;
+      cancelUrl: string;
+    }) => {
+      if (!actor) throw new Error("No actor");
+      return actor.createCheckoutSession(items, successUrl, cancelUrl);
+    },
   });
 }
 

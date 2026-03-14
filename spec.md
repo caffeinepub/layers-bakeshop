@@ -1,25 +1,23 @@
-# Layers Bakeshop Website
+# Layers Bakeshop
 
 ## Current State
-New project — no existing code.
+A single-page bakeshop website with: hero section, menu categories, popular items (with images and prices), Foodpanda order CTA, and a contact/footer. Backend stores shop info, menu categories, and popular items.
 
 ## Requested Changes (Diff)
 
 ### Add
-- Landing/hero section with bakeshop name and tagline
-- About section: location, phone, hours (10 AM – midnight)
-- Menu/products section showcasing categories: custom birthday cakes, pastries & slices, croissants & patties, cookies & brownies, cupcakes, coffee & snacks
-- Popular items section: Three Milk Cake, Fudge Brownie Pastry, Lotus Cheesecake Slice, Chocolate Fudge Cake
-- Order online section: Foodpanda link callout
-- Contact/footer: address (Shop No G-10, Victoria Square Shopping Mall, Main Mall Road, Saddar, Rawalpindi 46000, Pakistan), phone (0300-4006182)
+- A "Pay Online" section where customers can select popular items, enter quantity, and pay via Stripe credit/debit card.
+- Backend endpoints to create a Stripe checkout session and verify payment status.
+- An order summary dialog showing what the customer is paying for before checkout.
 
 ### Modify
-N/A
+- Navbar: add a "Pay" link.
+- Popular items section: add an "Add to Order" button on each item card.
 
 ### Remove
-N/A
+- Nothing removed.
 
 ## Implementation Plan
-1. Generate Motoko backend (minimal — store shop info, menu categories, popular items)
-2. Build frontend: hero, about, menu categories grid, popular items cards, order online CTA, contact footer
-3. Generate food/bakery images for hero and product cards
+1. Select `stripe` and `authorization` Caffeine components.
+2. Generate Motoko backend with: cart/order data types, createCheckoutSession (calls Stripe), getOrderStatus endpoints.
+3. Frontend: add cart state (item + quantity), floating cart button, order summary sheet, Stripe redirect on pay.
